@@ -1,59 +1,364 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Parametron is an early-stage project for deterministic engineering automation and CAD runtime integration.">
-  <title>Parametron — Engineering automation</title>
+  <meta name="description" content="Parametron is open-source version control, PDM, and deterministic automation for engineering processes—keeping engineering intent in plain text behind explicit runtime adapters.">
+  <meta name="theme-color" content="#07100d">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('parametron-theme');
+        var theme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#07100d' : '#f3f3ed');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <title>parametron — Version control and deterministic automation for engineering</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header container">
-    <img class="brand-logo" src="assets/logo.svg" alt="Parametron" width="220" height="50">
-    <a href="https://github.com/parametron-io/">GitHub</a>
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="parametron home">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <path class="mark-accent" d="M24 14L41.32 14L32.66 29Z"></path>
+        <g class="mark-lines">
+          <path d="M24 4L41.32 14L41.32 34L24 44L6.68 34L6.68 14Z"></path>
+          <path d="M24 14L32.66 29L15.34 29Z"></path>
+          <path d="M24 14L6.68 14"></path>
+          <path d="M24 14L24 4"></path>
+          <path d="M24 14L41.32 14"></path>
+          <path d="M32.66 29L41.32 14"></path>
+          <path d="M32.66 29L41.32 34"></path>
+          <path d="M32.66 29L24 44"></path>
+          <path d="M15.34 29L24 44"></path>
+          <path d="M15.34 29L6.68 34"></path>
+          <path d="M15.34 29L6.68 14"></path>
+        </g>
+      </svg>
+      <span>parametron</span>
+    </a>
+
+    <nav id="primary-nav" aria-label="Primary navigation">
+      <a href="#architecture">Architecture</a>
+      <a href="#adapters">Adapters</a>
+      <a href="#principles">Principles</a>
+      <a href="#repositories">Repositories</a>
+      <a class="nav-cta" href="https://github.com/parametron-io/">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-button" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <span class="sun" aria-hidden="true">☼</span>
+        <span class="moon" aria-hidden="true">◐</span>
+      </button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">Menu</button>
+    </div>
   </header>
 
-  <main id="main" class="container" tabindex="-1">
-    <section class="introduction" aria-labelledby="introduction-heading">
-      <h1 id="introduction-heading">Parametron</h1>
-      <p class="lead">Deterministic engineering automation and CAD runtime integration.</p>
-      <p>An early-stage engineering project. Current development focuses on Parametron Engine and its integration with FreeCAD for local, headless CAD automation.</p>
-      <a href="https://github.com/parametron-io/">Parametron on GitHub</a>
+  <main id="top" tabindex="-1">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Open engineering infrastructure</p>
+        <h1>Engineering intent in plain text. <em>CAD behind a contract.</em></h1>
+        <p class="lede">
+          Parametron is a version control, PDM, and deterministic automation system for engineering teams.
+          Keep parameters, rules, and process state in plain text—and run geometry and artifact generation
+          repeatably through explicit runtime adapters.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/parametron-io/">Explore on GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/parametron-io/parametron-docs">Read the docs</a>
+        </div>
+        <div class="status-line">
+          <span>Status</span><strong>Active development</strong>
+          <span>Current adapter</span><strong>FreeCAD</strong>
+          <span>Flow</span><strong>PDM + Runner + Engine</strong>
+        </div>
+      </div>
+
+      <div class="system-window reveal" role="region" aria-label="Conceptual Parametron product execution flow">
+        <div class="window-bar">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          <code>PRODUCT FLOW</code>
+        </div>
+        <div class="run-header">
+          <span>Execution path</span>
+          <span class="verified">● SINGLE CONTRACT</span>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-node">
+            <b>01</b>
+            <div><strong>STUDIO</strong><small>Desktop client · cache, checkout, PRs, Open in CAD</small></div>
+            <span class="tag">CLIENT</span>
+          </div>
+          <div class="rail" aria-hidden="true"><i></i></div>
+          <div class="pipe-node">
+            <b>02</b>
+            <div><strong>PDM</strong><small>HTTP API · bare Git, object store, locks, RBAC, audit</small></div>
+            <span class="tag">SERVER</span>
+          </div>
+          <div class="rail" aria-hidden="true"><i></i></div>
+          <div class="pipe-node">
+            <b>03</b>
+            <div><strong>RUNNER</strong><small>Isolated workspace · job-scoped tokens · CI worker</small></div>
+            <span class="tag">WORKER</span>
+          </div>
+          <div class="rail" aria-hidden="true"><i></i></div>
+          <div class="pipe-node">
+            <b>04</b>
+            <div><strong>ENGINE</strong><small>One-shot CLI · DSL/IR, plan, verify, normalized records</small></div>
+            <span class="tag">CLI</span>
+          </div>
+          <div class="rail" aria-hidden="true"><i></i></div>
+          <div class="pipe-node adapter-node">
+            <b>05</b>
+            <div><strong>ADAPTER</strong><small>FreeCAD runtime today · raw evidence back to Engine</small></div>
+            <span class="tag accent">FREECAD</span>
+          </div>
+        </div>
+        <div class="hash-row">
+          <span>return path</span>
+          <code>raw evidence → normalized records → PDM</code>
+        </div>
+      </div>
     </section>
 
-    <section aria-labelledby="why-heading">
-      <h2 id="why-heading">Why Parametron?</h2>
-      <p>Engineering automation often spans CAD-specific scripts, application state, and manual operations. The steps and assumptions needed to repeat a run can be scattered across tools.</p>
-      <p>Parametron aims to make inputs, execution steps, and results explicit, so engineering workflows can be repeated, checked, and integrated with other tools. Determinism is a requirement to verify through repeatable tests.</p>
+    <section class="manifesto reveal">
+      <p class="section-number">01 / The problem</p>
+      <h2>Engineering knowledge shouldn’t live trapped inside binary CAD UIs.</h2>
+      <div class="manifesto-grid">
+        <p>
+          In most engineering workflows, parameters, design rules, release policies, and verification steps
+          are scattered across CAD dialogs, ad-hoc scripts, spreadsheets, and manual checklists. Repeating a
+          run—or proving what changed—becomes guesswork.
+        </p>
+        <p>
+          Plain Git handles text well, but large binary CAD files need global locking, reference-aware
+          checkouts, and object storage. Parametron brings a GitHub / Gitea-style workflow designed for
+          engineering: plain-text intent on top, structured PDM and deterministic execution underneath.
+        </p>
+      </div>
     </section>
 
-    <section aria-labelledby="work-heading">
-      <h2 id="work-heading">Current work</h2>
-      <p><strong>Parametron Engine</strong> focuses on deterministic validation, planning, and execution for engineering automation.</p>
-      <p><strong>FreeCAD integration</strong> provides local, headless CAD automation. This work is early-stage, under development, and is not a finished product.</p>
-      <p>See the <a href="https://github.com/parametron-io/parametron-docs">public engineering documentation</a> for the current architecture and repository boundaries.</p>
+    <section id="architecture" class="architecture reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-number">02 / Architecture</p>
+          <h2>One explicit path,<br>from version control to runtime evidence.</h2>
+        </div>
+        <p>
+          Every component owns a strict boundary. PDM coordinates people, revisions, locks, and jobs without
+          re-verifying CAD; Engine owns engineering semantics and verification; adapters execute native tool
+          operations behind versioned contracts.
+        </p>
+      </div>
+
+      <div class="architecture-board">
+        <article>
+          <span class="index">01</span>
+          <div class="glyph" aria-hidden="true">▣</div>
+          <h3>Studio</h3>
+          <p>
+            Tauri v2 desktop client with OS-secure credentials, local SHA-256 content cache, repository
+            browsing, safe checkout / check-in, notifications, WorkItems / PRs, and direct Open in CAD.
+          </p>
+          <code>TAURI · RUST · REACT</code>
+        </article>
+        <article>
+          <span class="index">02</span>
+          <div class="glyph" aria-hidden="true">◈</div>
+          <h3>PDM &amp; Runner</h3>
+          <p>
+            Single HTTP API with server-side bare Git, content-addressed object storage (local or S3/MinIO),
+            dependency-aware locks, declarative <code>.parametron</code> policies, audit events, and outbound
+            Runner workers.
+          </p>
+          <code>GO · BARE GIT · CI</code>
+        </article>
+        <article>
+          <span class="index">03</span>
+          <div class="glyph" aria-hidden="true">⌁</div>
+          <h3>Engine</h3>
+          <p>
+            Headless one-shot CLI executor for DSL parsing, semantic analysis, IR, deterministic planning,
+            verification, and normalized record packages. Also runnable standalone for local dev and tests.
+          </p>
+          <code>DSL → IR → RECORDS</code>
+        </article>
+        <article>
+          <span class="index">04</span>
+          <div class="glyph" aria-hidden="true">⬡</div>
+          <h3>CAD Adapter</h3>
+          <p>
+            Runs native operations against isolated working copies, applies mutations, recomputes, exports
+            declared artifacts, traverses references, and returns raw evidence—never verification decisions.
+          </p>
+          <code>ADAPTER → EVIDENCE</code>
+        </article>
+      </div>
     </section>
 
-    <section aria-labelledby="project-heading">
-      <h2 id="project-heading">Public project</h2>
-      <p>Parametron is early-stage. Public repositories are published as they are prepared for external use. The <a href="https://github.com/parametron-io/">GitHub organization</a> is the home of the public project; the <a href="https://github.com/parametron-io/parametron-docs">public engineering documentation</a> describes its current scope and repository boundaries.</p>
-      <p>Explore <a href="https://github.com/parametron-io/">Parametron on GitHub</a> and join us by contributing to the public project. Don’t be shy — new contributors are welcome.</p>
+    <section id="adapters" class="adapters reveal">
+      <div class="section-head">
+        <div>
+          <p class="section-number">03 / Adapter ecosystem</p>
+          <h2>Start with FreeCAD.<br>Standardize for more runtimes.</h2>
+        </div>
+        <p>
+          Because Engine depends on runtime contracts instead of application internals, new tools plug in
+          behind the same execution and record model as standardization matures.
+        </p>
+      </div>
+
+      <div class="adapter-grid">
+        <article class="adapter-card current">
+          <div class="adapter-meta">
+            <span class="badge live">Implemented</span>
+            <code>parametron-freecad</code>
+          </div>
+          <h3>FreeCAD adapter</h3>
+          <p>
+            Headless execution over prepared working copies: exact parameter and metadata mutation,
+            recompute and native save, declared STEP / CSV / PDF exports, requested observation,
+            deterministic reference traversal, and the Capture authoring core/workbench.
+          </p>
+        </article>
+
+        <article class="adapter-card planned">
+          <div class="adapter-meta">
+            <span class="badge direction">Direction · Planned</span>
+            <code>future adapters</code>
+          </div>
+          <h3>Additional CAD &amp; documentation adapters</h3>
+          <p>
+            As adapter contracts stabilize, the same architecture is intended to extend beyond FreeCAD
+            to additional CAD runtimes and plain-text documentation pipelines such as Typst for
+            reproducible engineering reports and deliverables.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="principles" class="principles reveal">
+      <div class="principles-title">
+        <p class="section-number">04 / Principles</p>
+        <h2>Built for engineering reality.</h2>
+      </div>
+      <div class="principle-list">
+        <article>
+          <span>01</span>
+          <div>
+            <h3>Plain-text intent over hidden GUI state.</h3>
+            <p>Author parameters, semantic mappings, project definitions, and workflow policies in versionable text files instead of burying decisions inside application dialogs.</p>
+          </div>
+        </article>
+        <article>
+          <span>02</span>
+          <div>
+            <h3>Determinism is tested, not claimed.</h3>
+            <p>Equivalent inputs and context must yield stable identities, plans, and normalized records—backed by repeatable test suites rather than marketing promises.</p>
+          </div>
+        </article>
+        <article>
+          <span>03</span>
+          <div>
+            <h3>Raw evidence stays separate from records.</h3>
+            <p>Adapters emit raw runtime evidence. Engine verifies and normalizes it into engineering records. PDM stores and indexes accepted outputs without re-interpreting CAD.</p>
+          </div>
+        </article>
+        <article>
+          <span>04</span>
+          <div>
+            <h3>Source documents stay untouched.</h3>
+            <p>Native CAD work runs in prepared, isolated working copies with path confinement so authoritative engineering sources are preserved.</p>
+          </div>
+        </article>
+        <article>
+          <span>05</span>
+          <div>
+            <h3>Local verification, CI-ready product flow.</h3>
+            <p>Run Engine headlessly on a developer machine for diagnostics and tests, or schedule isolated jobs through PDM and Runner workers across Linux and Windows hosts.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="repositories" class="open-source reveal">
+      <div class="open-copy">
+        <p class="eyebrow">Early-stage / Open source</p>
+        <h2>Follow the engineering,<br>not the hype.</h2>
+        <p>
+          Parametron is under active development. Public repositories are organized by strict ownership
+          boundaries—explore the codebase, read the architecture docs, and join us by contributing.
+        </p>
+        <a class="button light" href="https://github.com/parametron-io/">Visit parametron-io <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="repo-list">
+        <a href="https://github.com/parametron-io/parametron-studio">
+          <span><b>parametron-studio</b><small>Desktop client — Tauri v2, local cache, checkout, PRs, CAD launch</small></span>
+          <i>RUST / TS</i>
+        </a>
+        <a href="https://github.com/parametron-io/parametron-pdm">
+          <span><b>parametron-pdm</b><small>PDM API, bare Git, object storage, locks, policies &amp; Runner worker</small></span>
+          <i>GO</i>
+        </a>
+        <a href="https://github.com/parametron-io/parametron-engine">
+          <span><b>parametron-engine</b><small>Deterministic DSL, IR, planning, execution, verification &amp; records</small></span>
+          <i>GO</i>
+        </a>
+        <a href="https://github.com/parametron-io/parametron-freecad">
+          <span><b>parametron-freecad</b><small>Headless FreeCAD runtime adapter, observation &amp; capture authoring</small></span>
+          <i>PY</i>
+        </a>
+        <a href="https://github.com/parametron-io/parametron-docs">
+          <span><b>parametron-docs</b><small>Canonical cross-repository architecture, contracts &amp; conventions</small></span>
+          <i>DOCS</i>
+        </a>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer container">
-    <div class="footer-row">
-      <p>© 2026 Parametron</p>
-      <nav aria-label="Project links">
-        <a href="https://github.com/parametron-io/">GitHub</a>
-        <a href="https://github.com/parametron-io/parametron-docs">Documentation</a>
-      </nav>
+  <footer>
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
+        <path class="mark-accent" d="M24 14L41.32 14L32.66 29Z"></path>
+        <g class="mark-lines">
+          <path d="M24 4L41.32 14L41.32 34L24 44L6.68 34L6.68 14Z"></path>
+          <path d="M24 14L32.66 29L15.34 29Z"></path>
+          <path d="M24 14L6.68 14"></path>
+          <path d="M24 14L24 4"></path>
+          <path d="M24 14L41.32 14"></path>
+          <path d="M32.66 29L41.32 14"></path>
+          <path d="M32.66 29L41.32 34"></path>
+          <path d="M32.66 29L24 44"></path>
+          <path d="M15.34 29L24 44"></path>
+          <path d="M15.34 29L6.68 34"></path>
+          <path d="M15.34 29L6.68 14"></path>
+        </g>
+      </svg>
+      <span>parametron</span>
     </div>
-    <p class="license-note">Website source: <a href="https://github.com/parametron-io/parametron-landing/blob/main/LICENSE">MIT</a>. Parametron names and brand assets are excluded; source reuse grants no rights to the names or marks.</p>
+    <p>Version control, PDM, and deterministic<br>automation for engineering processes.</p>
+    <div class="footer-links">
+      <a href="https://github.com/parametron-io/">GitHub ↗</a>
+      <a href="https://github.com/parametron-io/parametron-docs">Docs ↗</a>
+    </div>
+    <small>© 2026 Parametron · Website source: <a href="https://github.com/parametron-io/parametron-landing/blob/main/LICENSE">MIT</a> (brand assets excluded)</small>
   </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>

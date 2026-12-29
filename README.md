@@ -1,9 +1,10 @@
 # Parametron landing page
 
 This repository contains the public landing page for Parametron: a small static
-site built with HTML, CSS, and local brand assets. It has no client-side
-JavaScript, no runtime or client-side dependencies, and no application build
-step. Deployment tooling may use Cloudflare Wrangler.
+site built with HTML, CSS, minimal vanilla JavaScript (mobile navigation,
+dark/light theme preference, and reveal transitions), and local brand assets.
+It has no framework, no runtime or package dependencies, and no application
+build step. Deployment uses Cloudflare Wrangler (`wrangler.jsonc`).
 
 ## Local preview
 
@@ -19,7 +20,7 @@ Then open <http://localhost:8000>.
 ## Deployment
 
 The site is deployed as static assets from `public/`, configured in
-`wrangler.jsonc`. Cloudflare Workers Builds can run `npx wrangler deploy`.
+`wrangler.jsonc`. Cloudflare Workers Builds runs `npx wrangler deploy`.
 No application build step is required.
 
 ### Continuous deployment
